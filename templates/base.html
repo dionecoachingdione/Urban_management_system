@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UrbanVoice - {% block title %}Empowering Urban Planning{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"  rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .content {
+      flex: 1;
+    }
+    footer {
+      background-color: #2c2c2c;
+      color: white;
+      padding: 30px 0;
+    }
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+    }
+    .social-icons i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    .card-img-top {
+  object-fit: cover;
+  height: 180px;
+}
+.object-fit-cover {
+  object-fit: cover;
+}
+.modal-body img {
+  max-height: 500px;
+  width: auto;
+}
+
+
+
+.bg-gradient {
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+  }
+
+  /* Card Styling */
+  .card {
+    background-color: rgba(17, 4, 83, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Input Fields */
+  input[type="email"],
+  input[type="password"] {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    box-shadow: 0 0 10px rgba(14, 192, 241, 0.5);
+  }
+
+  /* Button Styling */
+  .btn-primary {
+    background-color:rgb(2, 2, 2) !important;
+    border: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color:rgb(21, 0, 179) !important;
+  }
+
+  /* Toggle Password Visibility */
+  .toggle-password {
+    color: #ccc;
+    font-size: 18px;
+    transition: color 0.3s ease;
+  }
+
+  .toggle-password:hover {
+    color: white;
+  }
+
+  /* Validation Feedback */
+  .is-invalid {
+    border-color: #dc3545;
+  }
+
+  .invalid-feedback {
+    color: #dc3545;
+  }
+
+
+
+  /* Background Gradient */
+  .bg-gradient {
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+  }
+
+  /* Card Styling */
+  .card {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Input Fields */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    background-color: rgba(0, 0, 0, 0.1);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Button Styling */
+  .btn-success {
+    background-color:rgb(11, 2, 72) !important;
+    border: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color:rgb(14, 6, 125) !important;
+  }
+
+  /* Toggle Password Icon */
+  .toggle-password,
+  .toggle-password-confirm {
+    color: #ccc;
+    font-size: 18px;
+    transition: color 0.3s ease;
+  }
+
+  .toggle-password:hover,
+  .toggle-password-confirm:hover {
+    color: white;
+  }
+
+
+
+
+   .language-selector {
+        position: relative;
+        display: inline-block;
+        background: #fff;
+        margin-top:5px;
+         margin-left:50px;
+         margin-right:50px;
+        padding-top:30;
+        background:none;
+        font-family: Arial, sans-serif;
+}
+
+.language-selector label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 5px;
+    color: #333;
+}
+
+.goog-te-gadget {
+    font-size: 14px !important;
+    color: #000 !important;
+}
+
+.goog-te-gadget select {
+    padding: 5px;
+    border-radius: 2px;
+    border: 1px solid #ccc;
+    background-color: #F7F7F7FF;
+    font-size: 15px;
+    border:2px solid #175898;
+    border-radius:10px;
+}
+    .goog-te-gadget {
+    color: transparent !important;
+    font-size: 0px;
+    
+}
+
+.goog-te-gadget span,
+.goog-te-gadget a {
+    display: none !important;
+}
+
+
+
+
+ /* Chatbot Icon */
+  .chatbot-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+  }
+
+  /* Chatbot Modal */
+  .chatbot-modal {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    animation: fadeInUp 0.3s ease;
+  }
+
+  .chatbot-modal-content {
+    padding: 15px;
+    position: relative;
+  }
+
+  .chatbot-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .chatbot-messages {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+  }
+
+  .chatbot-form {
+    display: flex;
+    gap: 5px;
+  }
+
+  .chatbot-form input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  .chatbot-form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .message {
+    margin: 5px 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 80%;
+    line-height: 1.4;
+  }
+
+  .user {
+    background-color: #dcf8c6;
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .bot {
+    background-color: #e9ecef;
+    align-self: flex-start;
+    text-align: left;
+  }
+
+  @keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  </style>
+</head>
+<body>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+   <a class="navbar-brand" href="{% url 'home' %}">
+  {% if site_info.logo %}
+    <img src="{{ site_info.logo.url }}" alt="Logo" width="100" class="d-inline-block align-text-top me-2">
+  {% else %}
+    🌆
+  {% endif %}
+  {{ site_info.site_name|default:"UrbanVoice" }}
+</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      {% if user.is_authenticated %}
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'feedback_list' %}"><i class="fas fa-book"></i> My Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'problem_feed' %}"><i class="fas fa-question"></i> Popular Problems</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'post_problem' %}"><i class="fas fa-question"></i>  Post Problem</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'decision_list' %}"><i class="fas fa-pen"></i>  View Leader's Decisions</a></li>
+        </ul>
+        <a href="{% url 'profile' %}" class="d-flex align-items-center text-decoration-none me-3">
+            <img src="{{ user.profile.profile_picture.url }}" alt="Profile" width="30" class="rounded-circle me-2">
+            <span>{{ user.username }}</span>
+        </a>
+         <a class="btn btn-outline-light" style="margin-left:40px;" href="{% url 'logout' %}">Logout</a>
+         <div class="language-selector">
+                    <div id="google_translate_element"></div>
+                </div>
+                <script type="text/javascript">
+                    function googleTranslateElementInit() {
+                        new google.translate.TranslateElement({pageLanguage: 'it'}, 'google_translate_element');
+                    }
+
+                    function changeLanguage(lang) {
+                        var select = document.querySelector(".goog-te-combo");
+                        if (select) {
+                            select.value = lang;
+                            select.dispatchEvent(new Event("change"));
+                        }
+                    }
+                </script>
+                <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+            </div>
+         {% else %}
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item" style="margin-left:50px;color:white;"><a class="nav-link" style="color:white;" href="{% url 'home' %}"> <i class="fas fa-house"></i> Home</a></li>
+          <li class="nav-item" style="margin-left:50px;color:white;"><a class="nav-link" style="color:white;" href="{% url 'problem_feed' %}"> <i class="fas fa-question"></i> Popular Problems</a></li>
+          <li class="nav-item" style="margin-left:50px;color:white;"><a class="nav-link" style="color:white;" href="{% url 'login' %}"> <i class="fas fa-user"></i> Login</a></li>
+          <li class="nav-item" style="margin-left:50px;color:white;"><a class="nav-link" style="color:white;" href="{% url 'register' %}"> <i class="fas fa-users"></i> Register</a></li>
+          <div class="language-selector">
+                    <div id="google_translate_element"></div>
+                </div>
+                <script type="text/javascript">
+                    function googleTranslateElementInit() {
+                        new google.translate.TranslateElement({pageLanguage: 'it'}, 'google_translate_element');
+                    }
+
+                    function changeLanguage(lang) {
+                        var select = document.querySelector(".goog-te-combo");
+                        if (select) {
+                            select.value = lang;
+                            select.dispatchEvent(new Event("change"));
+                        }
+                    }
+                </script>
+                <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+            </div>
+        </ul>
+        {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="container content">
+  {% block content %}{% endblock %}
+</div>
+
+
+<!-- Footer -->
+<footer class="mt-auto">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5>UrbanVoice</h5>
+        <p>A digital platform empowering citizens to participate in Rwanda’s urban planning process.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'feedback_list' %}">My Feedback</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Contact Us</h5>
+        <p>Email: support@urbanvoice.rw<br>Phone: +250 788 000 000</p>
+       <div class="social-icons">
+  {% if site_info.facebook_url %}
+    <a href="{{ site_info.facebook_url }}" target="_blank"><i class="fab fa-facebook-f text-white"></i></a>
+  {% endif %}
+  {% if site_info.twitter_url %}
+    <a href="{{ site_info.twitter_url }}" target="_blank"><i class="fab fa-twitter text-white"></i></a>
+  {% endif %}
+  {% if site_info.linkedin_url %}
+    <a href="{{ site_info.linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in text-white"></i></a>
+  {% endif %}
+  {% if site_info.youtube_url %}
+    <a href="{{ site_info.youtube_url }}" target="_blank"><i class="fab fa-youtube text-white"></i></a>
+  {% endif %}
+</div>
+      </div>
+    </div>
+    <hr class="bg-light" />
+    <div class="text-center">
+      &copy; {% now "Y" %} UrbanVoice. All rights reserved.
+    </div>
+  </div>
+</footer>
+<!-- base.html -->
+
+
+
+
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Floating Chatbot Button -->
+<div id="chatbot-icon" class="chatbot-icon">
+  <i class="fas fa-robot"></i>
+</div>
+
+<!-- Chatbot Modal -->
+<div class="chatbot-modal" id="chatbotModal">
+  <div class="chatbot-modal-content">
+    <span class="chatbot-close" id="chatbotClose">&times;</span>
+    <h5>🤖 UrbanVoice Assistant</h5>
+    <div id="chatbot-messages" class="chatbot-messages">
+      <div class="message bot">Hello! How can I help you today?</div>
+    </div>
+    <form id="chatbot-form" class="chatbot-form">
+      <input type="text" id="chat-input" class="text-dark" placeholder="Ask something..." required />
+      <button type="submit"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</div>
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const icon = document.getElementById('chatbot-icon');
+    const modal = document.getElementById('chatbotModal');
+    const closeBtn = document.getElementById('chatbotClose');
+    const form = document.getElementById('chatbot-form');
+    const input = document.getElementById('chat-input');
+    const messagesDiv = document.getElementById('chatbot-messages');
+
+    // Show modal on icon click
+    icon.onclick = function () {
+      modal.style.display = 'block';
+    };
+
+    // Hide modal on close click
+    closeBtn.onclick = function () {
+      modal.style.display = 'none';
+    };
+
+    // Hide modal when clicking outside
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    // Handle chat input
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      // Append user message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'message user';
+      userDiv.textContent = userMsg;
+      messagesDiv.appendChild(userDiv);
+
+      // Scroll to bottom
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+      // Simulate bot reply
+      setTimeout(() => {
+        const botReply = getBotResponse(userMsg);
+        const botDiv = document.createElement('div');
+        botDiv.className = 'message bot';
+        botDiv.textContent = botReply;
+        messagesDiv.appendChild(botDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }, 500);
+
+      input.value = '';
+    });
+
+    // Basic bot response logic
+    function getBotResponse(input) {
+      const lowerInput = input.toLowerCase();
+
+      if (lowerInput.includes("hello") || lowerInput.includes("hi")) {
+        return "Hi there! I'm UrbanVoice Assistant. Ask me anything about urban planning!";
+      }
+      if (lowerInput.includes("master plan")) {
+        return "A master plan is a long-term development plan for cities and towns.";
+      }
+      if (lowerInput.includes("feedback")) {
+        return "You can give feedback under each master plan card.";
+      }
+      if (lowerInput.includes("how to use") || lowerInput.includes("help")) {
+        return "Browse plans, give feedback, and see decisions from leaders.";
+      }
+      return "I'm still learning. Please check back later for more info.";
+
+       // Match any keyword in the question
+        for (let key in faqData) {
+            if (key !== "default" && lowerInput.includes(key)) {
+            return faqData[key];
+            }
+        }
+         return faqData.default;
+    }
+  });
+</script>
+
+<script>
+  let faqData = {
+    {% for faq in faqs %}
+      "{{ faq.question|lower }}": `{{ faq.answer|safe }}`,
+    {% endfor %}
+    "default": "I'm still learning. Please rephrase or ask another question."
+  };
+</script>
+<script>
+  // Debug: Show loaded FAQs
+  console.log("Matching input:", lowerInput);
+for (let key in faqData) {
+  if (key !== "default") console.log("Checking:", key);
+}
+</script>
+
+<script>
+  async function getBotResponse(input) {
+    try {
+      const res = await fetch('/chatbot/match/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({ question: input })
+      });
+
+      const data = await res.json();
+      return data.matched_answer;
+    } catch (e) {
+      console.error("ML Bot Error:", e);
+      return "I'm still learning. Please rephrase or ask another question.";
+    }
+  }
+</script>
+<script>
+  form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const userMsg = input.value.trim();
+  if (!userMsg) return;
+
+  // Append user message
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user';
+  userDiv.textContent = userMsg;
+  messagesDiv.appendChild(userDiv);
+
+  // Get bot reply via ML
+  fetch('/chatbot/match/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': '{{ csrf_token }}'
+    },
+    body: JSON.stringify({ question: input.value })
+  })
+  .then(res => res.json())
+  .then(data => {
+    const botDiv = document.createElement('div');
+    botDiv.className = 'message bot';
+    botDiv.textContent = data.matched_answer;
+    messagesDiv.appendChild(botDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  })
+  .catch(() => {
+    const botDiv = document.createElement('div');
+    botDiv.className = 'message bot';
+    botDiv.textContent = "I'm currently unavailable. Try again later.";
+    messagesDiv.appendChild(botDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  });
+
+  input.value = '';
+});
+</script>
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> 
+</body>
+</html>

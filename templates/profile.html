@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h2 class="mb-4">Edit Profile</h2>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3 text-center">
+          <img src="{{ user.profile.profile_picture.url }}" alt="Profile Picture" class="rounded-circle mb-3" width="120">
+          <br>
+          {{ form.profile_picture }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_bio" class="form-label">Bio</label>
+          {{ form.bio }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_location" class="form-label">Location</label>
+          {{ form.location }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_birth_date" class="form-label">Birth Date</label>
+          {{ form.birth_date }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

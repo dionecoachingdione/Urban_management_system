@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100 bg-gradient">
+  <div class="card bg-transparent border-0 shadow-lg p-4 rounded-3 w-100" style="max-width: 500px;">
+    <div class="text-center mb-4">
+      <h2 class="text-dark">Create Your Account</h2>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" class="needs-validation" novalidate>
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="{{ form.first_name.id_for_label }}" class="form-label text-dark">First Name</label>
+        <p><input type="text" name="first_name" required id="id_first_name"></p>
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ form.last_name.id_for_label }}" class="form-label text-dark">Last Name</label>
+        <p><input type="text" name="last_name" required id="id_last_name"></p>
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ form.email.id_for_label }}" class="form-label text-dark">Email</label>
+        <p><input type="email" name="email" required id="id_email"></p>
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ form.username.id_for_label }}" class="form-label text-dark">Username</label>
+        {{ form.username }}
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ form.password1.id_for_label }}" class="form-label text-dark">Password</label>
+        {{ form.password1 }}
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ form.password2.id_for_label }}" class="form-label text-dark">Confirm Password</label>
+        {{ form.password2 }}
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+
+    <div class="text-center mt-3">
+      <p class="text-white-50 mb-0">Already have an account? <a href="{% url 'login' %}" class="text-white fw-bold">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

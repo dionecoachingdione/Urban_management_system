@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">{{ decision.decision_title }}</h4>
+    </div>
+    <div class="card-body">
+      <p>{{ decision.decision_text }}</p>
+
+      {% if decision.decision_file %}
+        <div class="mt-3">
+          <a href="{{ decision.decision_file.url }}" class="btn btn-success" target="_blank">
+            <i class="fas fa-file-pdf me-1"></i> Download File
+          </a>
+        </div>
+      {% endif %}
+    </div>
+    <div class="card-footer bg-light">
+      <small class="text-muted">
+        Posted by {{ decision.posted_by }} on {{ decision.posted_at|date:"M d, Y" }}
+      </small>
+    </div>
+  </div>
+</div>
+{% endblock %}

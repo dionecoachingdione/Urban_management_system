@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Your Feedback</h2>
+  <span class="badge bg-primary rounded-pill">{{ feedbacks|length }} Feedback(s)</span>
+</div>
+
+<!-- Feedback List -->
+<div class="row g-4">
+
+  {% if feedbacks %}
+    {% for f in feedbacks %}
+      <div class="col-md-12">
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+
+            <!-- User Feedback Section -->
+            <div class="d-flex mb-3">
+              <div class="flex-shrink-0 me-3">
+                <i class="fas fa-user-circle fa-2x text-primary"></i>
+              </div>
+              <div class="flex-grow-1">
+                <p class="mb-1"><strong>You said:</strong></p>
+                <blockquote class="mb-2">{{ f.comment }}</blockquote>
+                <small class="text-muted">
+                  <i class="far fa-clock me-1"></i> {{ f.created_at|date:"M d, Y H:i" }}
+                </small>
+              </div>
+            </div>
+
+            <!-- Admin Reply Section -->
+            {% with f.reply_feedback as reply %}
+              {% if reply %}
+                <div class="d-flex ms-5 ps-3 pt-3 border-start">
+                  <div class="flex-shrink-0 me-3">
+                    <i class="fas fa-user-tie fa-2x text-success"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <p class="mb-1"><strong>Admin replied:</strong></p>
+                    <p class="mb-0">{{ reply.reply_text }}</p>
+                    <small class="text-muted">
+                      <i class="far fa-clock me-1"></i> {{ reply.replied_at|date:"M d, Y H:i" }}
+                    </small>
+                  </div>
+                </div>
+              {% else %}
+                <div class="ms-5 ps-3 pt-3 border-start text-muted fst-italic">
+                  No reply yet from the admin.
+                </div>
+              {% endif %}
+            {% endwith %}
+
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12">
+      <div class="alert alert-info text-center">
+        <i class="fas fa-comment-slash me-2"></i>You have not submitted any feedback yet.
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

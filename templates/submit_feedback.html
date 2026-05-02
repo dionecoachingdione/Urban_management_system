@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Feedback Hero -->
+<div class="bg-light py-4 mb-4 rounded-3 shadow-sm">
+  <div class="container text-center">
+    <h1 class="display-6 fw-bold">Give Feedback</h1>
+    <p class="lead text-muted">Your opinion matters! Help shape the future of {{ plan.title }}.</p>
+  </div>
+</div>
+
+<!-- Feedback Form -->
+<div class="container mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="card-title mb-4">Your Thoughts on: <br><strong>{{ plan.title }}</strong></h4>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <!-- Comment Field -->
+            <div class="mb-3">
+              <label for="id_comment" class="form-label">Your Feedback</label>
+              {{ form.comment }}
+              <div class="form-text">Please share your thoughts, concerns or suggestions.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-success w-100">
+              <i class="fas fa-paper-plane me-2"></i> Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

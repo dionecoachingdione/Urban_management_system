@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="text-white text-center py-5 mb-4 bg-dark" style="border-bottom-right-radius:120px;border-top-left-radius:120px;">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to UrbanVoice</h1>
+    <p class="lead">A platform empowering citizens to participate in Rwanda’s urban planning process.</p>
+  </div>
+</div>
+
+<!-- Plans Section -->
+<div class="container mb-5">
+  <div class="row g-4">
+
+    {% if plans %}
+      {% for plan in plans %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <!-- Plan Image or Icon -->
+            <div class="position-relative overflow-hidden" style="height: 180px;">
+                {% if plan.document %}
+                    {% if plan.document.url|slice:"-4:" == ".pdf" %}
+                    <div class="d-flex align-items-center justify-content-center bg-secondary text-white h-100">
+                        <i class="fas fa-file-pdf fa-3x"></i>
+                    </div>
+                    {% else %}
+                    <img src="{{ plan.document.url }}" alt="Plan Document" class="card-img-top h-100 w-100 object-fit-cover">
+                    {% endif %}
+                {% else %}
+                    <div class="d-flex align-items-center justify-content-center bg-light h-100">
+                    <i class="fas fa-image fa-3x text-muted"></i>
+                    </div>
+                {% endif %}
+                </div>
+
+            <!-- Card Body -->
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ plan.title }}</h5>
+              <p class="card-text text-muted flex-grow-1">
+                {{ plan.description|truncatewords:20 }}
+              </p>
+
+              <!-- Buttons -->
+              <div class="mt-auto d-flex justify-content-between">
+                <a href="{% url 'submit_feedback' plan.id %}" class="btn btn-primary">
+                  <i class="fas fa-comment-dots me-1"></i> Give Feedback
+                </a>
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#planModal{{ plan.id }}">
+                  Read More
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal for Plan Detail -->
+        <!-- Modal for Plan Detail -->
+<div class="modal fade" id="planModal{{ plan.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-sm">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="exampleModalLabel">{{ plan.title }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <!-- Description -->
+        <p>{{ plan.description }}</p>
+
+        <!-- Document Preview or Download Link -->
+        {% if plan.document %}
+          {% if plan.document.url|slice:"-4:" == ".pdf" %}
+            <div class="text-center my-4">
+              <i class="fas fa-file-pdf fa-5x text-danger mb-3"></i>
+              <h6>Download the PDF file</h6>
+              <a href="{{ plan.document.url }}" target="_blank" class="btn btn-success mt-2">
+                <i class="fas fa-download me-1"></i> Download PDF
+              </a>
+            </div>
+          {% else %}
+            <div class="text-center my-4">
+              <img src="{{ plan.document.url }}" alt="Plan Preview" class="img-fluid rounded shadow-sm">
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="alert alert-info text-center mt-3">
+            <i class="fas fa-exclamation-circle me-2"></i>No document uploaded for this plan.
+          </div>
+        {% endif %}
+      </div>
+      <div class="modal-footer bg-light d-flex justify-content-between">
+        <small class="text-muted">Uploaded on {{ plan.uploaded_at|date:"M d, Y" }}</small>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          <i class="fas fa-exclamation-circle me-2"></i>
+          No master plans available at the moment.
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

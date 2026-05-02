@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Leader's Decisions</h2>
+
+<div class="row g-4">
+  {% if decisions %}
+    {% for decision in decisions %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ decision.decision_title }}</h5>
+            <p class="card-text">{{ decision.decision_text|truncatewords:20 }}</p>
+            <a href="{% url 'decision_detail' decision.id %}" class="btn btn-outline-primary">
+              Read More
+            </a>
+          </div>
+          <div class="card-footer bg-white">
+            <small class="text-muted">Posted on {{ decision.posted_at|date:"M d, Y" }}</small>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12">
+      <div class="alert alert-info">No decisions posted yet.</div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
